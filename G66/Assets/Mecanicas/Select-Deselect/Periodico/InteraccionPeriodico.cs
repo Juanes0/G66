@@ -1,0 +1,55 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class InteraccionPeriodico : MonoBehaviour, IInteractuable
+{
+    [Header("UI")]
+    public GameObject panelPeriodico; // Panel del Canvas
+    public GameObject player;         // Referencia al objeto Jugador
+
+    private bool abierto = false;
+
+    
+    public void Interactuar()
+    {
+        Debug.Log("Interacción detectada con periódico");
+        if (!abierto)
+            AbrirPeriodico();
+    }
+
+    private void AbrirPeriodico()
+    {
+        abierto = true;
+        panelPeriodico.SetActive(true);
+
+        // Bloquear movimiento y cámara del jugador
+        FPSController fps = player.GetComponent<FPSController>();
+        if (fps != null)
+            fps.enabled = false;
+
+        Cursor.lockState = CursorLockMode.None; // Mostrar cursor
+        Cursor.visible = true;
+
+        // Buscar el botón dentro del panel y asignar la acción de cerrar
+        Button boton = panelPeriodico.GetComponentInChildren<Button>();
+        if (boton != null)
+        {
+            boton.onClick.RemoveAllListeners();
+            boton.onClick.AddListener(CerrarPeriodico);
+        }
+    }
+
+    private void CerrarPeriodico()
+    {
+        abierto = false;
+        panelPeriodico.SetActive(false);
+
+        // Volver a habilitar movimiento del jugador
+        FPSController fps = player.GetComponent<FPSController>();
+        if (fps != null)
+            fps.enabled = true;
+
+        Cursor.lockState = CursorLockMode.Locked; // Ocultar cursor
+        Cursor.visible = false;
+    }
+}

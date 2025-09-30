@@ -25,12 +25,14 @@ public class EsperaTransmi : MonoBehaviour
         animBus.SetTrigger("Llegar");
 
 
-        // ⏱ espera el tiempo que dura la animación de llegada (ajusta según tu clip)
+        // Espera de tiempo que dura la animación para dar paso a la otra animacion
         yield return new WaitForSeconds(1.5f);
 
         // 2. Abrir puertas bus + estación
         animPuertasEst.SetTrigger("Abrir");
+
         yield return new WaitForSeconds(1f);
+
         animPuertasBus.SetTrigger("Abrir");
         
     }
