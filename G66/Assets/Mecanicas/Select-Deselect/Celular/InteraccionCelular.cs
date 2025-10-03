@@ -27,7 +27,7 @@ public class InteraccionCelular : MonoBehaviour, IInteractuable
         }
         else if (distancia >= distanciaActivacion && estaTimbreando)
         {
-            // Se detiene el timbre si se aleja
+            // Se detiene el timbre si el jugador se aleja
             audioSource.Stop();
             estaTimbreando = false;
         }

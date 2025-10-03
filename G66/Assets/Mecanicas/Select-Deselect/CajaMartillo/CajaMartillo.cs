@@ -19,6 +19,8 @@ public class CajaMartillo : MonoBehaviour, IInteractuable
     [Header("Trigger CajaMartillo")]
     public GameObject TriggerCajaMartillo;
 
+
+
     private bool usada = false;
 
     public void Interactuar()

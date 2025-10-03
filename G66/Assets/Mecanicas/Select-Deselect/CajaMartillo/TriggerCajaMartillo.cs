@@ -5,13 +5,17 @@ using UnityEngine;
 public class TriggerCajaMartillo : MonoBehaviour
 {
 
-    public GameObject CajitaPrueba;
+    public GameObject Llave;
+    public ControlLucesBus controlLuces;
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            CajitaPrueba.SetActive(true);
+            Llave.SetActive(true);
+
+            controlLuces.ApagarLucesInterior();
+            Debug.Log("Luces interiores apagadas, solo quedan las de la puerta");
 
             //Comenzar Contador
             FindObjectOfType<Cronometro>().Iniciar();
