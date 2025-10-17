@@ -46,7 +46,9 @@ public class CajaMartillo : MonoBehaviour, IInteractuable
 
         // Delay entre los subtitulos para mostrar la nueva mision 
         StartCoroutine(EsperarYActualizarMision());
-        
+        //Comenzar Contador
+        FindObjectOfType<Cronometro>().Iniciar();
+
     }
 
     private IEnumerator EsperarYActualizarMision()

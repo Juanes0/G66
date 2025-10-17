@@ -17,8 +17,7 @@ public class TriggerCajaMartillo : MonoBehaviour
             controlLuces.ApagarLucesInterior();
             Debug.Log("Luces interiores apagadas, solo quedan las de la puerta");
 
-            //Comenzar Contador
-            FindObjectOfType<Cronometro>().Iniciar();
+            
 
         }
     }
