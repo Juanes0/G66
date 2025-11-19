@@ -7,6 +7,7 @@ public class EsperaTransmi : MonoBehaviour
     public Animator animBus;        // Animator del bus (para animación de llegada)
     public Animator animPuertasBus; // Animator de las puertas del bus
     public Animator animPuertasEst; // Animator de las puertas de la estación
+    public Animator animPuertasEst1; // Animator de las puertas de la estación
 
     private bool activado = false;
 
@@ -30,10 +31,13 @@ public class EsperaTransmi : MonoBehaviour
 
         // 2. Abrir puertas bus + estación
         animPuertasEst.SetTrigger("Abrir");
+        animPuertasEst1.SetTrigger("Abrir");
 
         yield return new WaitForSeconds(1f);
 
         animPuertasBus.SetTrigger("Abrir");
+
+
         
     }
 }
