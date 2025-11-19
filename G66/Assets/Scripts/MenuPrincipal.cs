@@ -3,18 +3,19 @@ using UnityEngine.SceneManagement;
 
 public class MenuPrincipal : MonoBehaviour
 {
-    public GameObject panelMenu;          // Panel principal
-    public GameObject panelConfiguracion; // Panel de configuración
+    public GameObject panelMenu;
+    public GameObject panelConfiguracion;
 
     public void Jugar()
     {
-        SceneManager.LoadScene("Juego"); // Nombre exacto de tu escena del juego
+        PlayerPrefs.SetInt("AbrirConfigDesdeMenu", 0);
+        SceneManager.LoadScene("Juego");
     }
 
     public void Configuracion()
     {
-        panelMenu.SetActive(false);
-        panelConfiguracion.SetActive(true);
+        PlayerPrefs.SetInt("AbrirConfigDesdeMenu", 1);
+        SceneManager.LoadScene("Juego");
     }
 
     public void VolverAlMenu()
@@ -26,7 +27,6 @@ public class MenuPrincipal : MonoBehaviour
     public void Salir()
     {
         Application.Quit();
-        Debug.Log("Salir del juego (solo funciona en build).");
+        Debug.Log("Salir del juego (solo en build).");
     }
 }
-

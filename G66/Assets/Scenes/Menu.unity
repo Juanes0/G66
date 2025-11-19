@@ -182,8 +182,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: SALIR
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 36b4de8c06c21f94eb67305b26ff7813, type: 2}
-  m_sharedMaterial: {fileID: 8283908356413417504, guid: 36b4de8c06c21f94eb67305b26ff7813, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -744,8 +744,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: CONFIGURACION
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 36b4de8c06c21f94eb67305b26ff7813, type: 2}
-  m_sharedMaterial: {fileID: 8283908356413417504, guid: 36b4de8c06c21f94eb67305b26ff7813, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -878,8 +878,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: JUGAR
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 36b4de8c06c21f94eb67305b26ff7813, type: 2}
-  m_sharedMaterial: {fileID: 8283908356413417504, guid: 36b4de8c06c21f94eb67305b26ff7813, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

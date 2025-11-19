@@ -3,13 +3,26 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
 public class MenuPausa : MonoBehaviour
 {
     [SerializeField] private GameObject botonPausa;
     [SerializeField] private GameObject menuPausa;
-    [SerializeField] private GameObject panelConfiguracion; //  nuevo panel
+    [SerializeField] private GameObject panelConfiguracion;
 
     private bool juegoPausado = false;
+
+    void Start()
+    {
+        // Si venimos desde el menú principal en modo configuración
+        if (PlayerPrefs.GetInt("AbrirConfigDesdeMenu") == 1)
+        {
+            AbrirPanelConfigDesdeElMenu();
+        }
+    }
 
     void Update()
     {
@@ -63,18 +76,32 @@ public class MenuPausa : MonoBehaviour
         SceneManager.LoadScene("Menu");
     }
 
-    // Funciones para abrir y cerrar el panel de configuración
     public void AbrirConfiguracion()
     {
         menuPausa.SetActive(false);
         panelConfiguracion.SetActive(true);
-        Debug.Log(" Abriendo panel de configuración");
+        Debug.Log("Abriendo panel de configuración");
     }
 
     public void CerrarConfiguracion()
     {
         panelConfiguracion.SetActive(false);
         menuPausa.SetActive(true);
-        Debug.Log(" Volviendo al menú de pausa");
+        Debug.Log("Volviendo al menú de pausa");
+    }
+
+    private void AbrirPanelConfigDesdeElMenu()
+    {
+        Time.timeScale = 0f;
+
+        botonPausa.SetActive(false);
+        menuPausa.SetActive(false);
+        panelConfiguracion.SetActive(true);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        juegoPausado = true;
     }
 }
+
