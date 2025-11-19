@@ -1,31 +1,52 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class Cronometro : MonoBehaviour
 {
-    public float tiempo = 60f; // segundos
+    [Header("Configuración del tiempo")]
+    public float tiempoInicial = 60f;
+    [HideInInspector] public float tiempoRestante;
+
+    [Header("UI")]
     public Text textoUI;
+
     private bool activo = false;
 
-    public System.Action OnTiempoAgotado;
+    void Start()
+    {
+        tiempoRestante = tiempoInicial;
+        if (textoUI != null)
+            textoUI.enabled = false; // 🔹 Oculta el texto al inicio
+    }
 
     void Update()
     {
         if (!activo) return;
 
-        tiempo -= Time.deltaTime;
-        textoUI.text = Mathf.CeilToInt(tiempo).ToString();
+        tiempoRestante -= Time.deltaTime;
+        if (textoUI != null)
+        {
+            textoUI.enabled = true; // 🔹 Lo muestra solo al activarse
+            textoUI.text = Mathf.CeilToInt(Mathf.Max(tiempoRestante, 0)).ToString();
+        }
 
-        if (tiempo <= 0)
+        if (tiempoRestante <= 0f)
         {
             activo = false;
-            FindObjectOfType<ComicManager>().MostrarFinalMalo();
+            tiempoRestante = 0f;
+
+            ComicManager comicManager = FindObjectOfType<ComicManager>();
+            if (comicManager != null)
+                comicManager.MostrarFinalMalo();
         }
     }
 
     public void Iniciar()
     {
+        tiempoRestante = tiempoInicial;
         activo = true;
+        if (textoUI != null)
+            textoUI.enabled = true; // 🔹 se muestra al iniciar
     }
 
     public void Detener()

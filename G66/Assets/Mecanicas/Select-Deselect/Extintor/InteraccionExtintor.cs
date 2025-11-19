@@ -4,6 +4,10 @@ public class InteraccionExtintor : MonoBehaviour, IInteractuable
 {
     public ComicManager comicManager; // controlador de comics
 
+    [Header("Subtítulos")]
+    public SubtitulosManager subtitulosManager;
+    public string subtitulo = "Necesitas una llave para usarlo...";
+
     public void Interactuar()
     {
         InventarioManager inventario = FindObjectOfType<InventarioManager>();
@@ -18,7 +22,11 @@ public class InteraccionExtintor : MonoBehaviour, IInteractuable
         }
         else
         {
-            Debug.Log("Necesitas la llave para usar el extintor.");
+            if (subtitulosManager != null)
+            {
+                string[] lineas = { subtitulo };
+                subtitulosManager.MostrarSubtitulos(lineas);
+            }
         }
     }
 }
