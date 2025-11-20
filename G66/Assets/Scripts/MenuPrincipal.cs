@@ -9,7 +9,7 @@ public class MenuPrincipal : MonoBehaviour
     public void Jugar()
     {
         PlayerPrefs.SetInt("AbrirConfigDesdeMenu", 0);
-        SceneManager.LoadScene("Juego");
+        SceneManager.LoadScene("ComInicio");
     }
 
     public void Configuracion()
