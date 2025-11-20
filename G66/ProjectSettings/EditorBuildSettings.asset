@@ -17,4 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/FinalMalo.unity
     guid: d4aa1dbb4d429dc429c400d6e826f51f
+  - enabled: 1
+    path: Assets/Scenes/ComInicio.unity
+    guid: 3dd2c0a6b385e5b4787f733a5431e49f
   m_configObjects: {}
