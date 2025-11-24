@@ -1965,6 +1965,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e386ea980e02a954c95359fc80d9abeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  stationDoorSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  busDoorSound:
+    Guid:
+      Data1: -59817633
+      Data2: 1165213822
+      Data3: -532197712
+      Data4: 526203004
+    Path: event:/ObjetosInternos/PuertasTrasmilenio
   animBus: {fileID: 1138508487}
   animPuertasBus: {fileID: 1141114023}
   animPuertasEst: {fileID: 1740095149}
@@ -2212,6 +2226,69 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1138508486}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &464592851
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 464592853}
+  - component: {fileID: 464592852}
+  m_Layer: 0
+  m_Name: FMOD_Ciudad
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &464592852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464592851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 961162639
+      Data2: 1265598344
+      Data3: -1510663787
+      Data4: 1916605304
+    Path: event:/Ambient/Ciudad de noche
+  Event: 
+  EventPlayTrigger: 1
+  EventStopTrigger: 2
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!4 &464592853
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464592851}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1086.4734, y: 463.0787, z: 234.80147}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &468856054
 GameObject:
@@ -3111,6 +3188,7 @@ GameObject:
   - component: {fileID: 674004212}
   - component: {fileID: 674004213}
   - component: {fileID: 674004214}
+  - component: {fileID: 674004215}
   m_Layer: 0
   m_Name: Jugador
   m_TagString: Player
@@ -3231,6 +3309,7 @@ MonoBehaviour:
   mouseVertical: 2
   minRotation: -65
   maxRotation: 60
+  audioController: {fileID: 674004215}
 --- !u!136 &674004213
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -3281,6 +3360,32 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &674004215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 674004205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f37241a2ddf834d800870ebbdb0db2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  breathingEvent:
+    Guid:
+      Data1: 1621750695
+      Data2: 1105277089
+      Data3: 1847589013
+      Data4: -709366172
+    Path: event:/Player/Player_Breathing
+  footstepsEvent:
+    Guid:
+      Data1: -1883090282
+      Data2: 1109726713
+      Data3: -358692683
+      Data4: 1858434992
+    Path: event:/Player/Player_Footsteps
 --- !u!1 &696076848 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5147060618616986591, guid: 17e00f9cc9be7f54b9e3ad2691a68d49, type: 3}
@@ -3908,6 +4013,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 1698741074}
+  interactionSound:
+    Guid:
+      Data1: -1555618266
+      Data2: 1217800946
+      Data3: 376687790
+      Data4: 1411211352
+    Path: event:/ObjetosInternos/Torniquete
 --- !u!65 &786528426
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5000,6 +5112,7 @@ GameObject:
   - component: {fileID: 963194226}
   - component: {fileID: 963194229}
   - component: {fileID: 963194230}
+  - component: {fileID: 963194231}
   m_Layer: 7
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5014,7 +5127,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &963194227
 Camera:
   m_ObjectHideFlags: 0
@@ -5156,6 +5269,20 @@ MonoBehaviour:
   m_BeforeTransparentBundles: []
   m_BeforeStackBundles: []
   m_AfterStackBundles: []
+--- !u!114 &963194231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963194225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &977823394
 GameObject:
   m_ObjectHideFlags: 0
@@ -7628,6 +7755,91 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1506013411}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1519868914
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1519868915}
+  - component: {fileID: 1519868917}
+  - component: {fileID: 1519868916}
+  m_Layer: 0
+  m_Name: TrasmilenioSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1519868915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519868914}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
+  m_LocalPosition: {x: 0.015, y: 0.005, z: -1.065}
+  m_LocalScale: {x: 0.2735902, y: 0.37528947, z: 3.2807963}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7054710144778934804}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1519868916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519868914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: Player
+  EventReference:
+    Guid:
+      Data1: -699602448
+      Data2: 1256824380
+      Data3: 1550596482
+      Data4: 2036624795
+    Path: event:/Ambient/Trasmilenio
+  Event: 
+  EventPlayTrigger: 3
+  EventStopTrigger: 4
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!65 &1519868917
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519868914}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1532770406
 GameObject:
   m_ObjectHideFlags: 0
@@ -10857,6 +11069,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 1187467099}
+  interactionSound:
+    Guid:
+      Data1: -1555618266
+      Data2: 1217800946
+      Data3: 376687790
+      Data4: 1411211352
+    Path: event:/ObjetosInternos/Torniquete
 --- !u!65 &2092107357
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17030,6 +17249,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 881449783}
+  interactionSound:
+    Guid:
+      Data1: -1555618266
+      Data2: 1217800946
+      Data3: 376687790
+      Data4: 1411211352
+    Path: event:/ObjetosInternos/Torniquete
 --- !u!1 &5418062612486890595
 GameObject:
   m_ObjectHideFlags: 0
@@ -18822,6 +19048,7 @@ Transform:
   m_LocalScale: {x: 18, y: 18, z: 18}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1519868915}
   - {fileID: 7154764931370109024}
   - {fileID: 4787844733143237068}
   - {fileID: 3129532438867346296}
@@ -21338,3 +21565,4 @@ SceneRoots:
   - {fileID: 1837824159}
   - {fileID: 543450652595759590}
   - {fileID: 7054710144778934804}
+  - {fileID: 464592853}

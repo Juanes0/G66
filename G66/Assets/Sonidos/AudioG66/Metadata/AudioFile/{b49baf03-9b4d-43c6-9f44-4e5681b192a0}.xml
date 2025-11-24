@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{b49baf03-9b4d-43c6-9f44-4e5681b192a0}">
+		<property name="assetPath">
+			<value>Torniquete.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>151.17599999999999</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{c981d30b-e87b-4dc1-a6d4-0bb56964ebc9}</destination>
+		</relationship>
+	</object>
+</objects>
