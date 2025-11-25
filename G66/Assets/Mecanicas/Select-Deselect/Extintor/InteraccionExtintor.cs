@@ -1,12 +1,17 @@
 using UnityEngine;
+using FMODUnity; // ⬅️ Añadido
 
 public class InteraccionExtintor : MonoBehaviour, IInteractuable
 {
     public ComicManager comicManager; // controlador de comics
 
-    [Header("Subt�tulos")]
+    [Header("Subtítulos")]
     public SubtitulosManager subtitulosManager;
     public string subtitulo = "Necesitas una llave para usarlo...";
+    
+    [Header("Audio (FMOD)")] // ⬅️ Nuevo
+    public EventReference successSound; // Sonido de éxito/uso
+    public EventReference failSound; // Sonido de fallo/denegado
 
     public void Interactuar()
     {
@@ -18,7 +23,13 @@ public class InteraccionExtintor : MonoBehaviour, IInteractuable
             // final bueno
             if (cronometro != null) cronometro.Detener();
             comicManager.MostrarFinalBueno();
-            Debug.Log("�Final bueno! Escapaste con el extintor.");
+            Debug.Log("¡Final bueno! Escapaste con el extintor.");
+            
+            // 🔊 Play Success Sound
+            if (!successSound.IsNull)
+            {
+                RuntimeManager.PlayOneShot(successSound, transform.position);
+            }
         }
         else
         {
@@ -26,6 +37,11 @@ public class InteraccionExtintor : MonoBehaviour, IInteractuable
             {
                 string[] lineas = { subtitulo };
                 subtitulosManager.MostrarSubtitulos(lineas);
+            }
+            // 🔊 Play Fail Sound
+            if (!failSound.IsNull)
+            {
+                RuntimeManager.PlayOneShot(failSound, transform.position);
             }
         }
     }

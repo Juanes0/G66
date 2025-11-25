@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using FMODUnity; // 猬咃笍 A帽adido
 
 public class InteraccionPeriodico : MonoBehaviour, IInteractuable
 {
@@ -7,12 +8,16 @@ public class InteraccionPeriodico : MonoBehaviour, IInteractuable
     public GameObject panelPeriodico; // Panel del Canvas
     public GameObject player;         // Referencia al objeto Jugador
 
+    [Header("Audio (FMOD)")] // 猬咃笍 Nuevo
+    public EventReference openSound; // Sonido de abrir peri贸dico
+    public EventReference closeSound; // Sonido de cerrar peri贸dico
+    
     private bool abierto = false;
 
     
     public void Interactuar()
     {
-        Debug.Log("Interacci髇 detectada con peri骴ico");
+        Debug.Log("Interacci贸n detectada con peri贸dico");
         if (!abierto)
             AbrirPeriodico();
     }
@@ -22,7 +27,7 @@ public class InteraccionPeriodico : MonoBehaviour, IInteractuable
         abierto = true;
         panelPeriodico.SetActive(true);
 
-        // Bloquear movimiento y c醡ara del jugador
+        // Bloquear movimiento y c谩mara del jugador
         FPSController fps = player.GetComponent<FPSController>();
         if (fps != null)
             fps.enabled = false;
@@ -30,12 +35,18 @@ public class InteraccionPeriodico : MonoBehaviour, IInteractuable
         Cursor.lockState = CursorLockMode.None; // Mostrar cursor
         Cursor.visible = true;
 
-        // Buscar el bot髇 dentro del panel y asignar la acci髇 de cerrar
+        // Buscar el bot贸n dentro del panel y asignar la acci贸n de cerrar
         Button boton = panelPeriodico.GetComponentInChildren<Button>();
         if (boton != null)
         {
             boton.onClick.RemoveAllListeners();
             boton.onClick.AddListener(CerrarPeriodico);
+        }
+        
+        // 馃攰 Disparar sonido de apertura
+        if (!openSound.IsNull)
+        {
+            RuntimeManager.PlayOneShot(openSound, transform.position);
         }
     }
 
@@ -51,5 +62,11 @@ public class InteraccionPeriodico : MonoBehaviour, IInteractuable
 
         Cursor.lockState = CursorLockMode.Locked; // Ocultar cursor
         Cursor.visible = false;
+        
+        // 馃攰 Disparar sonido de cierre
+        if (!closeSound.IsNull)
+        {
+            RuntimeManager.PlayOneShot(closeSound, transform.position);
+        }
     }
 }

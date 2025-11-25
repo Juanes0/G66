@@ -342,7 +342,7 @@
 			<value>0.40000000000000002</value>
 		</property>
 		<property name="value">
-			<value>-30</value>
+			<value>-18</value>
 		</property>
 		<property name="curveShape">
 			<value>0.373895288</value>
@@ -369,7 +369,7 @@
 			<value>0.080000000000000002</value>
 		</property>
 		<property name="value">
-			<value>-30</value>
+			<value>-19</value>
 		</property>
 	</object>
 	<object class="AutomationPoint" id="{a8822a73-6ce4-495d-8844-42dbc69de0a1}">
@@ -388,7 +388,7 @@
 			<value>0.57999999999999996</value>
 		</property>
 		<property name="value">
-			<value>3</value>
+			<value>8</value>
 		</property>
 	</object>
 </objects>
