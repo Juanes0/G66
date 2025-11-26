@@ -7288,6 +7288,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e386ea980e02a954c95359fc80d9abeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  stationDoorSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  busDoorSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   animBus: {fileID: 7686674602840604847}
   animPuertasBus: {fileID: 1141114023}
   animPuertasEst: {fileID: 1740095149}
@@ -12247,6 +12261,7 @@ MonoBehaviour:
   mouseVertical: 2
   minRotation: -65
   maxRotation: 60
+  audioController: {fileID: 0}
 --- !u!136 &674004213
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -14606,6 +14621,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 1698741074}
+  interactionSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!65 &786528426
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19948,6 +19970,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   panelPeriodico: {fileID: 1906950999}
   player: {fileID: 674004205}
+  openSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  closeSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!65 &1090871621
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -32179,7 +32215,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1823676908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33509,6 +33545,20 @@ MonoBehaviour:
   comicManager: {fileID: 1268108353}
   subtitulosManager: {fileID: 2122232987}
   subtitulo: Necesitas una llave para usarlo...
+  successSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  failSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!65 &1894777306
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -36256,10 +36306,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cuerpoConductor: {fileID: 666506195}
   animPuertasBus: {fileID: 1141114023}
+  animTransmilenio: {fileID: 7686674602840604847}
   missionManager: {fileID: 2116153498}
   delayMision: 2
-  BarreraInicial: {fileID: 1890438719}
+  activarFog: 1
+  fogTargetDensity: 0.1
+  fogTransitionSpeed: 0.5
+  imagenesMovimiento: {fileID: 2137328478}
+  delayActivarMovimiento: 2
   TriggerMision1: {fileID: 2048663088}
+  nombreClipAnimacion: AnimacionArranqueTransmilenio
+  margenSeguridad: 0.3
 --- !u!1 &2051549960
 GameObject:
   m_ObjectHideFlags: 0
@@ -36903,6 +36960,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 1187467099}
+  interactionSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!65 &2092107357
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -37608,7 +37672,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2137328478}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cba344f1cbd33a84eb8134ddb97032db, type: 3}
   m_Name: 
@@ -43670,6 +43734,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 881449783}
+  interactionSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1 &5418062612486890595
 GameObject:
   m_ObjectHideFlags: 0
@@ -43957,9 +44028,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c44491b74cec3e4aa6ea12750a740bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audioSource: {fileID: 5567199863218411410}
-  clipTimbre: {fileID: 8300000, guid: 04847261d827c4a48bbd26af791a2bf1, type: 3}
-  clipLlamada: {fileID: 8300000, guid: a52728ce2c12c1d46b289e94718d072a, type: 3}
+  phoneEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   player: {fileID: 674004209}
   distanciaActivacion: 10
   distanciaMaximaVolumen: 5
@@ -46470,9 +46545,10 @@ GameObject:
   m_Component:
   - component: {fileID: 7054710144778934804}
   - component: {fileID: 7686674602840604847}
+  - component: {fileID: 7686674602840604848}
   m_Layer: 0
   m_Name: VAGON_LOW (1)
-  m_TagString: Untagged
+  m_TagString: Bus
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46498,6 +46574,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &7686674602840604848
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7686674602840604846}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.21969438, y: 0.24113862, z: 2.9842463}
+  m_Center: {x: -0.012331658, y: 0.0032015378, z: -1.0376096}
 --- !u!1 &7698120267037970270
 GameObject:
   m_ObjectHideFlags: 0
@@ -46747,6 +46844,13 @@ MonoBehaviour:
   nuevaMision: Encuentra el extintor...
   delayNuevaMision: 1
   panelObjeto: {fileID: 1170413676}
+  pickupSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!65 &7766428693924788150
 BoxCollider:
   m_ObjectHideFlags: 0
