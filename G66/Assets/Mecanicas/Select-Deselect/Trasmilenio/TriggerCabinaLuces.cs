@@ -6,6 +6,7 @@ public class TriggerCabinaLuces : MonoBehaviour
 {
     public ControlLucesBus controlLuces;
     public GameObject triggerConductor;
+    public GameObject triggerLucesVagon1;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -16,6 +17,8 @@ public class TriggerCabinaLuces : MonoBehaviour
 
             triggerConductor.SetActive(true);
             Debug.Log("Trigger conductor activado");
+            triggerLucesVagon1.SetActive(false);
+            
         }
     }
 }

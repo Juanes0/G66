@@ -13,6 +13,9 @@ public class AparicionConductor : MonoBehaviour
 
     [Header("Paredes Limitadoras")]
     public GameObject BarreraInicial;
+
+    [Header("TriggerMision")]
+    public GameObject TriggerMision1;
     
 
     private void OnTriggerEnter(Collider other)
@@ -35,6 +38,9 @@ public class AparicionConductor : MonoBehaviour
 
             // esperar antes de activar misión
             StartCoroutine(ActivarMisionConDelay());
+
+            //DesactivarTrigger
+            StartCoroutine(DesactivarTrigger());
         }
     }
 
@@ -48,12 +54,18 @@ public class AparicionConductor : MonoBehaviour
 
     }
 
-
     private IEnumerator ActivarMisionConDelay()
     {
         yield return new WaitForSeconds(delayMision);
         // aparece el conductor
         
         missionManager.ActivarMision("Busca el martillo de emergencia");
+    }
+
+    private IEnumerator DesactivarTrigger()
+    {
+        yield return new WaitForSeconds(3);
+
+        TriggerMision1.SetActive(false);
     }
 }

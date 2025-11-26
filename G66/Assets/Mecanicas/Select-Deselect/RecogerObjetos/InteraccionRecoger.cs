@@ -14,8 +14,6 @@ public class InteraccionRecoger : MonoBehaviour, IInteractuable
         if (panelObjeto != null)
         {
             panelObjeto.SetActive(true);
-            FindObjectOfType<InventarioManager>().RecogerObjeto("Llave");
-
         }
 
 

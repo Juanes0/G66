@@ -14,7 +14,7 @@ public class CajaMartillo : MonoBehaviour, IInteractuable
     [Header("Misiones")]
     public MissionManager missionManager;
     public string nuevaMision = "Busca la llave en el vagón 1";
-    public float delayNuevaMision = 2f; // ⏳ tiempo de espera antes de actualizar misión
+    public float delayNuevaMision = 0.5f; // ⏳ tiempo de espera antes de actualizar misión
 
     [Header("Trigger CajaMartillo")]
     public GameObject TriggerCajaMartillo;
@@ -48,6 +48,7 @@ public class CajaMartillo : MonoBehaviour, IInteractuable
         StartCoroutine(EsperarYActualizarMision());
         //Comenzar Contador
         FindObjectOfType<Cronometro>().Iniciar();
+        TriggerCajaMartillo.SetActive(true);
 
     }
 

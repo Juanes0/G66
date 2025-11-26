@@ -3,17 +3,30 @@ using System.Collections;
 
 public class ControlLucesBus : MonoBehaviour
 {
-    [Header("Luces interiores que se apagan")]
-    public Light[] lucesInterior;
+    [Header("Padre de luces interiores")]
+    public Transform padreLucesInterior;
 
-    [Header("Luces que quedan encendidas")]
-    public Light[] lucesPuerta;
+    [Header("Padre de luces que quedan encendidas (puerta)")]
+    public Transform padreLucesPuerta;
+
+    private Light[] lucesInterior;
+    private Light[] lucesPuerta;
 
     [Header("Configuración del efecto")]
-    public int cantidadParpadeos = 5; // cuántas veces parpadean
+    public int cantidadParpadeos = 5;
     public float tiempoEntreParpadeosMin = 0.05f;
     public float tiempoEntreParpadeosMax = 0.3f;
-    public float duracionFade = 2f; // tiempo en segundos del fade
+    public float duracionFade = 2f;
+
+    private void Awake()
+    {
+        // Obtener todas las luces automáticamente
+        if (padreLucesInterior != null)
+            lucesInterior = padreLucesInterior.GetComponentsInChildren<Light>();
+
+        if (padreLucesPuerta != null)
+            lucesPuerta = padreLucesPuerta.GetComponentsInChildren<Light>();
+    }
 
     public void ApagarLucesInterior()
     {
@@ -22,7 +35,7 @@ public class ControlLucesBus : MonoBehaviour
 
     private IEnumerator EfectoApagado()
     {
-        // 1. FLICKER (parpadeo aleatorio)
+        // 1. FLICKER
         for (int i = 0; i < cantidadParpadeos; i++)
         {
             foreach (var luz in lucesInterior)
@@ -31,13 +44,13 @@ public class ControlLucesBus : MonoBehaviour
             yield return new WaitForSeconds(Random.Range(tiempoEntreParpadeosMin, tiempoEntreParpadeosMax));
         }
 
-        // aseguramos que queden encendidas para el fade
+        // asegurar que estén encendidas para el fade
         foreach (var luz in lucesInterior)
             luz.enabled = true;
 
         yield return new WaitForSeconds(0.2f);
 
-        // 2. FADE OUT (bajada gradual de intensidad)
+        // 2. FADE OUT
         float elapsed = 0f;
         float[] intensidadesIniciales = new float[lucesInterior.Length];
         for (int i = 0; i < lucesInterior.Length; i++)
@@ -46,7 +59,7 @@ public class ControlLucesBus : MonoBehaviour
         while (elapsed < duracionFade)
         {
             elapsed += Time.deltaTime;
-            float t = 1 - (elapsed / duracionFade); // de 1 a 0
+            float t = 1 - (elapsed / duracionFade);
 
             for (int i = 0; i < lucesInterior.Length; i++)
                 lucesInterior[i].intensity = intensidadesIniciales[i] * t;
@@ -54,7 +67,7 @@ public class ControlLucesBus : MonoBehaviour
             yield return null;
         }
 
-        // 3. APAGAR luces interiores y encender las de la puerta
+        // 3. APAGADO FINAL
         foreach (var luz in lucesInterior)
             luz.enabled = false;
 

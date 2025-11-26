@@ -49,11 +49,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: d64765aca65fdc54595df6055d863157, type: 3}
+        m_Texture: {fileID: 2800000, guid: 483348163f7be31439ac0482d881ecfd, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: 79c63ba30200b8d43b8d99f8043eb589, type: 3}
+        m_Texture: {fileID: 2800000, guid: fbd2e463f9a0a0244a98e11975c808df, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
@@ -71,9 +71,9 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 10
     - _GlossMapScale: 1
-    - _Glossiness: 0
+    - _Glossiness: 0.8
     - _GlossyReflections: 1
-    - _Metallic: 0
+    - _Metallic: 0.3
     - _Mode: 3
     - _OcclusionStrength: 1
     - _Parallax: 0.02
