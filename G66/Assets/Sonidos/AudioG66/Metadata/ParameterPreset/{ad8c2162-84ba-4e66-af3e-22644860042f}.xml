@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{ad8c2162-84ba-4e66-af3e-22644860042f}">
+		<property name="name">
+			<value>CallState</value>
+		</property>
+		<relationship name="folder">
+			<destination>{8dbfa23c-8036-4327-946e-cf5a4a1bdcff}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{0a2a083a-e63f-494a-95f3-d40ec8bfc1d3}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{0a2a083a-e63f-494a-95f3-d40ec8bfc1d3}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Ringing</value>
+			<value>InCall</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
