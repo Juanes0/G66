@@ -551,8 +551,13 @@ MonoBehaviour:
   Plugins: []
   MasterBanks:
   - Master
+  - Desktop/Master
   Banks:
   - Ambient
+  - Desktop/Ambient
+  - Desktop/Objetos
+  - Desktop/Player
+  - Desktop/UI
   - Objetos
   - Player
   - UI
