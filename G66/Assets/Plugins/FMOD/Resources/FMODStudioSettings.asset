@@ -549,18 +549,8 @@ MonoBehaviour:
   VirtualChannelSettings: []
   RealChannelSettings: []
   Plugins: []
-  MasterBanks:
-  - Master
-  - Desktop/Master
-  Banks:
-  - Ambient
-  - Desktop/Ambient
-  - Desktop/Objetos
-  - Desktop/Player
-  - Desktop/UI
-  - Objetos
-  - Player
-  - UI
+  MasterBanks: []
+  Banks: []
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0
