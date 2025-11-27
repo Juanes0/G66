@@ -1,9 +1,12 @@
-﻿using UnityEngine;
+using UnityEngine;
+using FMODUnity; // Necesario para EventReference
+using FMOD.Studio; // Necesario para EventInstance y STOP_MODE
 
 public class TriggerRadio : MonoBehaviour
 {
-    [Header("Audio")]
-    public AudioSource audioSource;
+    [Header("Audio (FMOD)")]
+    public EventReference radioLoopEvent; // El evento FMOD para el loop de la radio
+    private EventInstance radioInstance; // La instancia de FMOD que controlaremos
 
     [Header("Configuración de distancia")]
     public Transform player;
@@ -12,36 +15,63 @@ public class TriggerRadio : MonoBehaviour
 
     private bool estaReproduciendo = false;
 
+    void Start()
+    {
+        // Inicializar la instancia FMOD
+        if (!radioLoopEvent.IsNull)
+        {
+            radioInstance = RuntimeManager.CreateInstance(radioLoopEvent);
+            // Asignar posición 3D
+            radioInstance.set3DAttributes(RuntimeUtils.To3DAttributes(transform));
+        }
+    }
+
     void Update()
     {
-        if (player == null || audioSource == null)
+        // Verificar si la instancia y el jugador son válidos
+        if (player == null || !radioInstance.isValid())
             return;
 
         float distancia = Vector3.Distance(player.position, transform.position);
 
-        // Calcular volumen según la distancia
+        // Calcular volumen según la distancia (Mantenemos la lógica de atenuación personalizada)
+        // El volumen va de 1.0 (cerca) a 0.0 (en distanciaActivacion)
         float volumen = Mathf.Clamp01(1 - ((distancia - distanciaMaximaVolumen) / (distanciaActivacion - distanciaMaximaVolumen)));
-        audioSource.volume = volumen;
+        
+        // Aplicar volumen personalizado
+        radioInstance.setVolume(volumen);
 
-        // Dentro del rango
+        // Dentro del rango de activación
         if (distancia < distanciaActivacion)
         {
             if (!estaReproduciendo)
             {
-                audioSource.loop = true;
-                audioSource.Play();
+                // Iniciar/Reanudar el sonido FMOD
+                radioInstance.start(); 
                 estaReproduciendo = true;
                 Debug.Log("Radio encendida");
             }
         }
-        else
+        else // Fuera del rango de activación
         {
             if (estaReproduciendo)
             {
-                audioSource.Stop();
+                // Detener el sonido FMOD. 
+                // ESPECIFICACIÓN: Usamos FMOD.Studio.STOP_MODE para evitar la ambigüedad (CS0104).
+                radioInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE); 
                 estaReproduciendo = false;
                 Debug.Log("Radio apagada");
             }
+        }
+    }
+    
+    void OnDestroy()
+    {
+        // Limpieza de la instancia FMOD al destruir el objeto
+        if (radioInstance.isValid())
+        {
+            radioInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            radioInstance.release();
         }
     }
 }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{c661e173-20e8-4968-8c2d-4b96e2a31449}">
+		<property name="assetPath">
+			<value>Assets/Efecto Llaves.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>18.2334693877551</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{c981d30b-e87b-4dc1-a6d4-0bb56964ebc9}</destination>
+		</relationship>
+	</object>
+</objects>

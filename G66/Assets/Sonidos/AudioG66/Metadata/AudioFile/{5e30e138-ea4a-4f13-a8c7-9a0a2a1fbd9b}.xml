@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{5e30e138-ea4a-4f13-a8c7-9a0a2a1fbd9b}">
 		<property name="assetPath">
-			<value>Efecto Llaves.mp3</value>
+			<value>Objetos/Efecto Llaves.mp3</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>

@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{18876614-c70b-4022-b4dd-470e5a875ff7}">
 		<property name="assetPath">
-			<value>Trasmilenio.mp3</value>
+			<value>Ambiente/Trasmilenio.mp3</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>

@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{058a60c5-062d-438c-bd26-5f92c807d0a0}">
 		<property name="assetPath">
-			<value>Sonido Ambiente Oscuro OPC 1.mp3</value>
+			<value>Ambiente/Sonido Ambiente Oscuro OPC 1.mp3</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{786e2a8e-201f-4ac6-8785-32d3b0891674}">
+		<property name="assetPath">
+			<value>Periodico.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>24</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>2.2080000000000002</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a8fe855d-379f-4088-9088-9941c13f0a57}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{0f404e78-80ca-4569-892f-d3f886ca0611}">
 		<property name="assetPath">
-			<value>Psos/Paso 6.mp3</value>
+			<value>Jugador/Psos/Paso 6.mp3</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>24</value>

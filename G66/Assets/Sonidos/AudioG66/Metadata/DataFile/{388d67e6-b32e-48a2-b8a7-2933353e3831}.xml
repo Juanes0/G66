@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="DataFile" id="{388d67e6-b32e-48a2-b8a7-2933353e3831}">
+		<property name="assetPath">
+			<value>Assets/Torniquete.mp3.meta</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{c981d30b-e87b-4dc1-a6d4-0bb56964ebc9}</destination>
+		</relationship>
+	</object>
+</objects>

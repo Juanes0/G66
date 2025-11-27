@@ -6,6 +6,7 @@ public class TorniqueteInteractivo : MonoBehaviour, IInteractuable
     public Animator animator;
     
     // ⬅️ Variable pública para asignar el evento de FMOD en el Inspector
+    [Header("Audio (FMOD)")]
     public EventReference interactionSound; 
 
     public void Interactuar()

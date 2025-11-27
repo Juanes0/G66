@@ -7,7 +7,7 @@ public class InteraccionLlave : MonoBehaviour, IInteractuable
     [Header("UI Mision 3")]
     public MissionManager missionManager;
     public string nuevaMision = "Encuentra el extintor...";
-    public float delayNuevaMision = 0.5f;
+    public float delayNuevaMision = 0.5f; // Cambié el delay a 0.5f para que la llave se desactive más rápido
 
     [Header("UI de recogida")]
     public GameObject panelObjeto;
@@ -29,30 +29,19 @@ public class InteraccionLlave : MonoBehaviour, IInteractuable
             FindObjectOfType<InventarioManager>().RecogerObjeto("Llave");
         }
 
-        if (missionManager != null)
-        {
-            missionManager.ActivarMision(nuevaMision);
-        }
-
-
-        gameObject.SetActive(false);
-
-
-
         // Delay para mostrar el UI Mision 3 y desactivar la llave
         StartCoroutine(EsperarYActualizarMision());
-        //55aae26f59354cdc1aff466d530ebc0ee145aa2c
     }
 
     private IEnumerator EsperarYActualizarMision()
     {
         yield return new WaitForSeconds(delayNuevaMision);
 
-        
+        if (missionManager != null)
+        {
+            missionManager.ActivarMision(nuevaMision);
+        }
 
-
-        // El objeto de la llave se desactiva después de ser recogido
         gameObject.SetActive(false);
-        //55aae26f59354cdc1aff466d530ebc0ee145aa2c
     }
 }

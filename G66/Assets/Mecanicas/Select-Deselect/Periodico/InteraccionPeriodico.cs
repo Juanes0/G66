@@ -9,7 +9,7 @@ public class InteraccionPeriodico : MonoBehaviour, IInteractuable
     public GameObject player;         // Referencia al objeto Jugador
 
     [Header("Audio (FMOD)")] // ⬅️ Nuevo
-    public EventReference openSound; // Sonido de abrir periódico
+    public EventReference openSound; // Sonido de abrir periódico (Ej: "papel")
     public EventReference closeSound; // Sonido de cerrar periódico
     
     private bool abierto = false;

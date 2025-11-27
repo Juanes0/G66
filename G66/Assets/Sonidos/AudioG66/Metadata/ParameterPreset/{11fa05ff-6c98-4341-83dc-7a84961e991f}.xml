@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{11fa05ff-6c98-4341-83dc-7a84961e991f}">
+		<property name="name">
+			<value>DistortionLevel</value>
+		</property>
+		<relationship name="folder">
+			<destination>{8dbfa23c-8036-4327-946e-cf5a4a1bdcff}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{dc13e688-786c-452d-a8f2-681c1d738e7a}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{dc13e688-786c-452d-a8f2-681c1d738e7a}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

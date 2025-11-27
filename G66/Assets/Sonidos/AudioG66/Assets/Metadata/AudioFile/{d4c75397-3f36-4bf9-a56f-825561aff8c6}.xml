@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{d4c75397-3f36-4bf9-a56f-825561aff8c6}">
+		<property name="assetPath">
+			<value>AudioPerdidoCelular.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>70</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a8fe855d-379f-4088-9088-9941c13f0a57}</destination>
+		</relationship>
+	</object>
+</objects>

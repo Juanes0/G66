@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{e92e95f8-d1be-49da-8006-ba1f90103262}">
+		<property name="assetPath">
+			<value>Click.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>5.1461224489795923</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a8fe855d-379f-4088-9088-9941c13f0a57}</destination>
+		</relationship>
+	</object>
+</objects>
